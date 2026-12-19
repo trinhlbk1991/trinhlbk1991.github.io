@@ -1,0 +1,71 @@
+---
+// Link-in-bio page for the Vietnamese TikTok channel.
+// Store links carry a TikTok source so downloads can be attributed:
+// App Store: ct=tiktok (add pt=<provider token> from App Store Connect > App Analytics > Campaigns to count them).
+// Google Play: referrer=utm_source=tiktok (shows in Play Console > Store analysis).
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = true;
+
+const PT = ""; // App Store Connect provider token; empty = links still work, just not attributed
+const appStore = (id: string) =>
+  `https://apps.apple.com/vn/app/id${id}?${PT ? `pt=${PT}&` : ""}ct=tiktok&mt=8`;
+const play = (pkg: string) =>
+  `https://play.google.com/store/apps/details?id=${pkg}&referrer=utm_source%3Dtiktok%26utm_medium%3Dbio`;
+
+const apps = [
+  {
+    name: "myMoney",
+    line: "Tự ghi chi tiêu từ thông báo ngân hàng và ví điện tử. Không cần đăng nhập ngân hàng.",
+    ios: "6475389461",
+    android: "com.icedtealabs.mymoney",
+  },
+  {
+    name: "embé",
+    line: "Theo dõi em bé bằng một ngón tay. Làm bởi một ông bố có hai bé sinh đôi.",
+    ios: "6811952413",
+    android: "com.icedtealabs.embe",
+  },
+  {
+    name: "think",
+    line: "Đọc tin như báo giấy: mỗi màn hình một bài, không tài khoản, không theo dõi.",
+    ios: "6795838000",
+    android: "com.icedtealabs.think",
+  },
+  {
+    name: "Buckist",
+    line: "Danh sách những điều muốn làm trong đời.",
+    ios: "6759974117",
+    android: "com.icetea09.bucketlist",
+  },
+];
+---
+
+<BaseLayout
+  title="Các app mình làm | Iced Tea Labs"
+  description="Các app của Trinh, indie dev ở Sài Gòn: myMoney, embé, think, Buckist."
+  lang="vi"
+>
+  <div class="mx-auto max-w-xl px-4 py-10">
+    <h1 class="text-3xl font-bold">Các app mình làm</h1>
+    <p class="mt-2 opacity-80">
+      Mình là Trinh, indie dev ở Sài Gòn. Đây là các app mình tự làm, có trên iPhone và Android.
+    </p>
+    <ul class="mt-8 space-y-4">
+      {apps.map((a) => (
+        <li class="rounded-2xl border border-black/10 dark:border-white/15 p-5">
+          <h2 class="text-xl font-semibold">{a.name}</h2>
+          <p class="mt-1 opacity-80">{a.line}</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a class="rounded-full bg-black text-white dark:bg-white dark:text-black px-4 py-2 font-medium" href={appStore(a.ios)} rel="noopener">
+              App Store
+            </a>
+            <a class="rounded-full border border-current px-4 py-2 font-medium" href={play(a.android)} rel="noopener">
+              Google Play
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
